@@ -1,51 +1,24 @@
-import { StyleSheet, Text, View, ScrollView, Button, Switch } from "react-native";
-import React, { useState } from "react";
+import { StyleSheet, Text, View,FlatList} from 'react-native'
+import React from 'react'
 
-const HomeScreen = () => {
-  const items = Array.from({ length: 10 }, (_, i) => `Item ${i + 1}`);
 
-  const [isDarkMode,setIsDarkMode] =useState(false)
+const USERS =[
+  {id:'1',name:"Alice Johnson",role:"Designer"},
+  {id:'2',name:"Bob Smith",role:"Developer"},
+  {id:'3',name:"Carol White",role:"Manager"},
+  {id:'4',name:"David Brown",role:"Developer"},
+  {id:'5',name:"Eve Davis",role:"Designer"},
+]
+const index = () => {
   return (
-    <ScrollView
-      style={{ flex: 1}}
-      contentContainerStyle={{
-        padding: 16,
-        alignItems: "center",
-      }}
-    >
-      {items.map((item) => (
-        <View
-          key={item}
-          style={{
-            backgroundColor: "white",
-            padding:16,
-            borderRadius:10,
-            marginBottom:10,
-            shadowColor:"#000",
-            shadowOpacity:0.05,
-            shadowRadius:4,
-            elevation:2,
-          }}
-        >
-         <Text  style={{fontSize:16}}>{item}</Text> 
-        </View>
-      ))}
+    <FlatList 
+    data={USERS}
+    keyExtractor={(item)=>item.id}
+    renderItem={}
+    />
+  )
+}
 
-      <Button title="Hello i am Button" color={"green"} onPress={()=>alert("Hello World")}/>
+export default index
 
-
-        <Switch 
-        value={isDarkMode}
-        onValueChange={setIsDarkMode}
-        trackColor={
-          {false:"#ddd",true:"#6c63ff"}
-        }
-        thumbColor={"blue"}
-        />
-    </ScrollView>
-  );
-};
-
-export default HomeScreen;
-
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({})
