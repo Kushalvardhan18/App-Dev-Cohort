@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   noteDate: {
     fontSize: 12,
     color: "#e84118",
-    fontWeight: "500",
+    fontWeight: "700",
   },
 
   deleteButton: {
